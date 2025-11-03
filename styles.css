@@ -1,0 +1,99 @@
+/* Dark theme styles */
+:root {
+  --bg-color: #121212;
+  --card-bg: #1e1e1e;
+  --text-color: #f0f0f0;
+  --accent: #00bcd4;
+  --muted: #aaa;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  font-family: "Segoe UI", Roboto, sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+header {
+  background: #0d0d0d;
+  color: var(--accent);
+  text-align: center;
+  padding: 1rem 0;
+  border-bottom: 1px solid #222;
+}
+
+main {
+  padding: 1.5rem 2rem;
+  max-width: 1200px;
+  margin: auto;
+}
+
+section {
+  background: var(--card-bg);
+  padding: 1rem 1.5rem;
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.5);
+  margin-bottom: 1.5rem;
+}
+
+h2, h3 {
+  color: var(--accent);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1rem;
+  color: var(--text-color);
+}
+
+th, td {
+  border: 1px solid #333;
+  padding: 8px;
+  text-align: left;
+}
+
+th {
+  background-color: #222;
+}
+
+.chart {
+  margin-top: 1rem;
+}
+
+footer {
+  background: #0d0d0d;
+  color: var(--muted);
+  text-align: center;
+  padding: 1rem;
+  margin-top: 2rem;
+  font-size: 0.9rem;
+}
+
+form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+label {
+  font-weight: bold;
+}
+select, button {
+  background: #222;
+  color: #fff;
+  border: 1px solid #555;
+  border-radius: 6px;
+  padding: 6px 10px;
+}
+button {
+  background: var(--accent);
+  color: #000;
+  font-weight: bold;
+  cursor: pointer;
+}
+button:hover {
+  opacity: 0.8;
+}

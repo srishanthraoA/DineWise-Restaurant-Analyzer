@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block content %}
+
+<section>
+  <h2>Choose Your Preferences</h2>
+  <form method="POST" class="form">
+    <label>Budget:</label>
+    <select name="budget">
+      <option value="low" {% if budget=='low' %}selected{% endif %}>Low</option>
+      <option value="medium" {% if budget=='medium' %}selected{% endif %}>Medium</option>
+      <option value="high" {% if budget=='high' %}selected{% endif %}>High</option>
+    </select>
+
+    <label>Occasion / Mood:</label>
+    <select name="mood">
+      <option value="all" {% if mood=='all' %}selected{% endif %}>Any</option>
+      <option value="friends" {% if mood=='friends' %}selected{% endif %}>Hangout with Friends</option>
+      <option value="family" {% if mood=='family' %}selected{% endif %}>Family Dinner</option>
+      <option value="date" {% if mood=='date' %}selected{% endif %}>Date / Couple</option>
+    </select>
+
+    <button type="submit">Show Recommendations</button>
+  </form>
+</section>
+
+<section>
+  <h2>Top Rated Restaurants</h2>
+  <div class="chart">{{ chart1|safe }}</div>
+</section>
+
+<section>
+  <h2>Popular Cuisines</h2>
+  <div class="chart">{{ chart2|safe }}</div>
+</section>
+
+<section>
+  <h2>Cost vs Rating</h2>
+  <div class="chart">{{ chart3|safe }}</div>
+</section>
+
+<section>
+  <h2>Online Ordering Availability</h2>
+  <div class="chart">{{ chart4|safe }}</div>
+</section>
+
+<section>
+  <h2>Recommended Restaurants</h2>
+  <table>
+    <tr><th>Restaurant</th><th>Cuisine</th><th>Rating</th><th>Avg Cost</th></tr>
+    {% for _, r in recommendations.iterrows() %}
+    <tr>
+      <td>{{ r.restaurant_name }}</td>
+      <td>{{ r.cuisine }}</td>
+      <td>{{ r.rating }}</td>
+      <td>{{ r.avg_cost }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+</section>
+
+{% endblock %}
